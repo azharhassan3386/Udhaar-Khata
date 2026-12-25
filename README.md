@@ -6,7 +6,8 @@ A small FastAPI app for shopkeepers to record customer credit (udhaar) and repay
 - Add customers
 - Record udhaar and wapsi entries
 - A wapsi larger than the outstanding balance is rejected
-- Customer list with balances, and search by name
+- Customer list with balances, and search by name or phone
+- Web page, with every data request protected by an API key
 - Ledger for each customer with a running balance
 - Total outstanding amount
 - CSV import for sample data
@@ -25,7 +26,9 @@ python import_data.py
 fastapi dev main.py
 ```
 
-Open http://127.0.0.1:8000/docs to use the API.
+Open http://127.0.0.1:8000 for the web page, or `/docs` for the API. The key is created in `api_key.txt` on first run (or set `KHATA_API_KEY`). In `/docs`, click Authorize and paste it.
+
+Tests: `pip install -r requirements-dev.txt`, then `python -m pytest -q`.
 
 ## API
 | Method | Path | Purpose |
@@ -43,5 +46,6 @@ Balances are not stored. They are calculated from the entries (udhaar minus waps
 `customers.csv` and `transactions.csv` contain made-up names, phone numbers and amounts. Run `import_data.py` only to set up a new database, because it overwrites records that have the same ID.
 
 ## Limitations
-- No login yet, so run it only on your own computer.
-- No web page or automated tests yet.
+- Each shop has its own API key and sees only its own data. Add a shop with `python add_shop.py "Name"`. There are no passwords or key reset.
+- Do not put it online without HTTPS.
+- The CSV import stops if a balance would go below zero, but it does not check names or phone numbers.
